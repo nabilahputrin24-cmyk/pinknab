@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACKPINK - Concert Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #FFC0CB; /* Pink Muda */
+            --pink-vibrant: #FFB1C3;
+            --black-deep: #050505;
+            --card-bg: rgba(22, 22, 22, 0.8); /* Transparan agar bg terlihat */
+            --text: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            /* Background Konser: Gradien Pink Muda ke Hitam dengan efek sorot lampu */
+            background: radial-gradient(circle at top right, var(--pink-light) 0%, var(--black-deep) 40%),
+                        radial-gradient(circle at bottom left, #441111 0%, var(--black-deep) 30%),
+                        var(--black-deep);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navigasi Glassmorphism */
+        nav {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 192, 203, 0.2);
+        }
+        nav a {
+            color: var(--pink-light);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        nav a:hover { color: white; text-shadow: 0 0 10px var(--pink-light); }
+
+        /* Hero Section dengan efek panggung */
+        #hero {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), var(--black-deep));
+            position: relative;
+        }
+
+        /* Efek Lampu Sorot (Spotlight) */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            width: 200%; height: 100%;
+            background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, rgba(255,192,203,0.1) 180deg, transparent 200deg);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        #hero h1 { 
+            font-size: 5rem; 
+            letter-spacing: 15px; 
+            color: white; 
+            text-transform: uppercase;
+            text-shadow: 0 0 20px var(--pink-light), 0 0 40px var(--pink-vibrant);
+        }
+
+        /* Sections */
+        section { padding: 100px 20px; max-width: 1200px; margin: auto; display: none; }
+        section.active { display: block; animation: fadeInUp 0.8s ease; }
+
+        h2.section-title { 
+            text-align: center; 
+            color: var(--pink-light); 
+            margin-bottom: 50px; 
+            text-transform: uppercase; 
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(255,192,203,0.5);
+        }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 20px;
+            border: 1px solid rgba(255, 192, 203, 0.1);
+            text-align: center;
+            transition: 0.4s;
+        }
+        .card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            border-color: var(--pink-light);
+            box-shadow: 0 0 30px rgba(255, 192, 203, 0.2);
+        }
+
+        /* Inisial Huruf bergaya Neon */
+        .initial-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 3px solid var(--pink-light);
+            box-shadow: 0 0 15px var(--pink-light), inset 0 0 15px var(--pink-light);
+            text-shadow: 0 0 10px var(--pink-light);
+        }
+
+        .card-info h3 { color: white; margin-bottom: 10px; font-size: 1.6rem; letter-spacing: 1px; }
+        .card-info p { color: var(--pink-light); font-weight: 300; opacity: 0.8; }
+
+        .ig-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+        .ig-btn:hover { background: var(--pink-light); transform: scale(1.1); }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid var(--pink-light);
+        }
+        .footer-ig { font-size: 1.8rem; color: white; text-decoration: none; font-weight: 800; text-shadow: 0 0 10px var(--pink-light); }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Panel Admin Modern */
+        .admin-box {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: auto;
+            border: 1px solid rgba(255,192,203,0.2);
+        }
+        input, textarea {
+            width: 100%; padding: 15px; margin: 15px 0;
+            background: rgba(0,0,0,0.5); border: 1px solid #444;
+            color: white; border-radius: 10px;
+        }
+        button {
+            background: var(--pink-light); color: black;
+            width: 100%; padding: 15px; border: none;
+            font-weight: 800; border-radius: 10px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('about')">Members</a>
+    <a onclick="showPage('albums')">Albums</a>
+    <a onclick="showPage('admin')">Admin</a>
+</nav>
+
+<section id="home" class="active" style="padding-top: 0;">
+    <div id="hero">
+        <div>
+            <h1>BLACKPINK</h1>
+            <p style="color: var(--pink-light); letter-spacing: 3px; font-weight: 300;">WORLD TOUR IN YOUR AREA</p>
+        </div>
+    </div>
+    <div style="margin-top: 50px; text-align: center; padding: 40px; background: rgba(0,0,0,0.4); border-radius: 30px;">
+        <h2 class="section-title">The Journey</h2>
+        <p id="display-history" style="max-width: 800px; margin: auto; font-size: 1.1rem; line-height: 2; color: #eee;"></p>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">Global Icons</h2>
+    <div id="member-list" class="grid"></div>
+</section>
+
+<section id="albums">
+    <h2 class="section-title">Discography</h2>
+    <div id="album-list" class="grid"></div>
+</section>
+
+<section id="admin">
+    <div class="admin-wrapper">
+        <h2 class="section-title">Staff Only</h2>
+        <div class="admin-box">
+            <div id="login-area">
+                <input type="password" id="admin-pass" placeholder="Password: blackpink123">
+                <button onclick="login()">Enter Backstage</button>
+            </div>
+            <div id="edit-area" style="display:none;">
+                <textarea id="edit-history" rows="8"></textarea>
+                <button onclick="saveData()">Update Tour History</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <a href="https://instagram.com/blackpinkofficial" target="_blank" class="footer-ig">@BLACKPINKOFFICIAL</a>
+    <p style="margin: 20px 0; color: var(--pink-light);">"Born to be Pink, Living in Black."</p>
+    <p style="font-size: 0.8rem; opacity: 0.4;">&copy; 2026 Concert Experience Fanpage</p>
+</footer>
+
+<script>
+    const defaultData = {
+        history: "BLACKPINK adalah girl group legendaris yang merajai panggung dunia. Dengan energi konser yang membara dan visual yang tak tertandingi, Jisoo, Jennie, Rosé, dan Lisa telah mengubah sejarah musik pop global melalui tur dunia mereka yang selalu habis terjual.",
+        members: [
+            { name: "Jisoo", role: "Vocalist", initial: "J", ig: "sooyaaa__" },
+            { name: "Jennie", role: "Rapper", initial: "J", ig: "jennierubyjane" },
+            { name: "Rosé", role: "Vocalist", initial: "R", ig: "roses_are_rosie" },
+            { name: "Lisa", role: "Dancer", initial: "L", ig: "lalalalisa_m" }
+        ],
+        albums: [
+            { title: "Born Pink", date: "2022", type: "World Tour Album", initial: "B" },
+            { title: "The Album", date: "2020", type: "Full Length", initial: "T" },
+            { title: "Square One", date: "2016", type: "Debut", initial: "S" }
+        ]
+    };
+
+    if (!localStorage.getItem('bp_concert')) localStorage.setItem('bp_concert', JSON.stringify(defaultData));
+
+    function getData() { return JSON.parse(localStorage.getItem('bp_concert')); }
+
+    function showPage(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+        render();
+    }
+
+    function render() {
+        const data = getData();
+        document.getElementById('display-history').innerText = data.history;
+
+        document.getElementById('member-list').innerHTML = data.members.map(m => `
+            <div class="card">
+                <div class="initial-circle">${m.initial}</div>
+                <div class="card-info">
+                    <h3>${m.name}</h3>
+                    <p>${m.role}</p>
+                    <a href="https://instagram.com/${m.ig}" target="_blank" class="ig-btn">FOLLOW IG</a>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('album-list').innerHTML = data.albums.map(a => `
+            <div class="card">
+                <div class="initial-circle" style="border-radius: 15px;">${a.initial}</div>
+                <div class="card-info">
+                    <small>${a.type}</small>
+                    <h3>${a.title}</h3>
+                    <p>${a.date}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function login() {
+        if (document.getElementById('admin-pass').value === "blackpink123") {
+            document.getElementById('login-area').style.display = 'none';
+            document.getElementById('edit-area').style.display = 'block';
+            document.getElementById('edit-history').value = getData().history;
+        } else { alert("Password Backstage Salah!"); }
+    }
+
+    function saveData() {
+        const data = getData();
+        data.history = document.getElementById('edit-history').value;
+        localStorage.setItem('bp_concert', JSON.stringify(data));
+        alert("Data Panggung Berhasil Diupdate!");
+        showPage('home');
+    }
+
+    render();
+</script>
+</body>
+</html>
